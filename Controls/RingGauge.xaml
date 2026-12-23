@@ -1,0 +1,57 @@
+<UserControl x:Class="GeminiQuotaWidget.Controls.RingGauge"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="126"
+             Height="126">
+    <Grid>
+        <!-- 外周の点線リング（TIMEゲージ用） -->
+        <Ellipse x:Name="OuterDashedRing"
+                 Width="122"
+                 Height="122"
+                 Stroke="#E6FFFFFF"
+                 StrokeThickness="1.7"
+                 StrokeDashArray="1.6 2.1"
+                 StrokeDashCap="Round"
+                 Visibility="Collapsed"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center" />
+
+        <!-- 背景トラック円 -->
+        <Ellipse x:Name="TrackRing"
+                 Width="104"
+                 Height="104"
+                 Stroke="#254A6E"
+                 StrokeThickness="9.5"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center" />
+
+        <!-- 進捗アーク（12時方向から時計回り） -->
+        <Canvas Width="126" Height="126" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Path x:Name="ProgressArc"
+                  Stroke="#00E8D5"
+                  StrokeThickness="9.5"
+                  StrokeStartLineCap="Round"
+                  StrokeEndLineCap="Round" />
+        </Canvas>
+
+        <!-- 中央テキスト -->
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,2,0,0">
+            <TextBlock x:Name="ValueTextBlock"
+                       Text="0%"
+                       Foreground="#FFFFFF"
+                       FontFamily="Segoe UI, Meiryo UI"
+                       FontSize="25"
+                       FontWeight="Bold"
+                       TextAlignment="Center"
+                       LineHeight="26" />
+            <TextBlock x:Name="LabelTextBlock"
+                       Text="USAGE"
+                       Foreground="#1CEAD8"
+                       FontFamily="Segoe UI, Meiryo UI"
+                       FontSize="10.5"
+                       FontWeight="Bold"
+                       TextAlignment="Center"
+                       Margin="0,2,0,0" />
+        </StackPanel>
+    </Grid>
+</UserControl>

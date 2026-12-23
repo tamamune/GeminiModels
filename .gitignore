@@ -1,0 +1,15 @@
+# .NET ビルド成果物
+bin/
+obj/
+
+# Visual Studio / エディタ設定
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vscode/
+
+# OS 生成ファイル
+Thumbs.db
+Desktop.ini
